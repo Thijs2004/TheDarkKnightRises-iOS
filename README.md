@@ -12,11 +12,7 @@ It is the second port of this kind, after
 [Spider-Man: Total Mayhem for iOS](https://github.com/Thijs2004/SpiderMan-TotalMayhem-iOS), and shares its
 runtime layer.
 
-> This repository contains only the port's own code. It contains **no game files**: no APK, no libraries, no
-> game data, no Gameloft, DC or Warner Bros. artwork. You need your own copy of the revival's APK; the setup
-> script unpacks it next to this folder. Batman and all related characters are trademarks of DC Comics; the
-> game is by Gameloft; the revival is by RedMemories. This is a non-commercial personal project, not affiliated
-> with any of them.
+
 
 ## Who made what
 
