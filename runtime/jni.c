@@ -94,8 +94,12 @@ JObject *jni_string(const char *utf8) {
     return o;
 }
 const char *jni_cstr(JObject *s) { return s && s->kind == JK_STRING ? s->utf8 : NULL; }
+// Arrays carry their real Java class name: the runtime's GetPrimitiveArrayCritical (jni::get_critical) sizes
+// its guest copy from Class.getName() ("[B" 1, "[C"/"[S" 2, "[J"/"[D" 8, else 4). With a made-up name every
+// array counted as 4 bytes per element: byte arrays were copied out and back 4x too long (heap overflow).
 JObject *jni_array(int elemSize, int length) {
-    JObject *o = jni_object(jni_class("[array"));
+    static const char *names[9] = {0, "[B", "[S", 0, "[I", 0, 0, 0, "[J"};
+    JObject *o = jni_object(jni_class(elemSize >= 1 && elemSize <= 8 && names[elemSize] ? names[elemSize] : "[I"));
     o->kind = JK_ARRAY;
     o->elemSize = elemSize;
     o->length = length;
@@ -325,6 +329,7 @@ static int32_t f_GetArrayLength(E e, JObject *a) { (void)e; return a ? a->length
 static void *f_NewObjectArray(E e, int32_t n, void *c, void *init) {
     (void)e; (void)c;
     JObject *a = jni_array(8, n);
+    a->cls = jni_class("[Ljava/lang/Object;");
     for (int i = 0; i < n; i++) ((void **)a->data)[i] = init;
     return a;
 }
