@@ -82,6 +82,6 @@ EOF
 codesign -f -s "$SIGN_ID" $APP/Frameworks/*.dylib
 codesign -f -s "$SIGN_ID" --entitlements $B/app.ent $APP
 rm -rf $B/ipa; mkdir -p $B/ipa/Payload; cp -Rc $APP $B/ipa/Payload/
-(cd $B/ipa && rm -f $ROOT/dist/TDKR.ipa && zip -qry -0 $ROOT/dist/TDKR.ipa Payload)
+(cd $B/ipa && rm -f $ROOT/dist/TDKR.ipa && zip -qry -6 $ROOT/dist/TDKR.ipa Payload)
 echo "== $ROOT/dist/TDKR.ipa"
 if [ "$INSTALL" = 1 ]; then xcrun devicectl device install app --device $DEVICE $APP | tail -2; fi
