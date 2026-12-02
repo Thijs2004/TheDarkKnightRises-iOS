@@ -76,7 +76,9 @@ static JValue onMenu(JObject *self, const JValue *a) {
     (void)self;
     BOOL show = a[0].z;
     dispatch_async(dispatch_get_main_queue(), ^{
-        UIView *root = root_view();
+        // In the window next to the game view, not inside it: the game view's layer is the CAMetalLayer the game
+        // thread presents into, and changing its sublayers from the main thread races with that.
+        UIView *root = root_view().window;
         if (show && !g_shown && root) {
             SignatureView *v = [[SignatureView alloc] initWithFrame:CGRectMake(0, 0, 340, 112)];
             v.opaque = NO;
